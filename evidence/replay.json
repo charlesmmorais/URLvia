@@ -1,0 +1,26 @@
+[
+  {
+    "case": 1,
+    "reference_exit": 0,
+    "candidate_exit": 0,
+    "stdout_equal": true,
+    "request_equal": false,
+    "stderr_equal": null
+  },
+  {
+    "case": 14,
+    "reference_exit": 0,
+    "candidate_exit": 2,
+    "stdout_equal": false,
+    "request_equal": false,
+    "stderr_equal": null
+  },
+  {
+    "case": 24,
+    "reference_exit": 22,
+    "candidate_exit": 22,
+    "stdout_equal": true,
+    "request_equal": false,
+    "stderr_equal": false
+  }
+]

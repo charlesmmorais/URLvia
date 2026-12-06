@@ -1,0 +1,26 @@
+{
+  "tool": "urlvia_status",
+  "input": {
+    "run_id": "run_demo"
+  },
+  "output": {
+    "schema_version": 1,
+    "run_id": "run_demo",
+    "state": "completed",
+    "transfers": [
+      {
+        "protocol": "http",
+        "transport_ok": true,
+        "http_status": 404,
+        "curl_code": 22,
+        "bytes_received": 0,
+        "attempts": 1,
+        "body_truncated": false,
+        "artifact_ref": null,
+        "retry_after_seconds": null,
+        "effect": "none"
+      }
+    ],
+    "error": null
+  }
+}

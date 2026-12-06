@@ -1,0 +1,15 @@
+{
+  "tool": "urlvia_read_artifact",
+  "input": {
+    "artifact_ref": "ar_demo",
+    "offset": 0,
+    "max_bytes": 64
+  },
+  "output": {
+    "schema_version": 1,
+    "encoding": "base64",
+    "data": "T0s=",
+    "next_offset": 2,
+    "eof": true
+  }
+}

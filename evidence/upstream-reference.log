@@ -1,0 +1,25 @@
+Using curl: <upstream>/src/curl
+********* System characteristics ******** 
+* curl 8.23.0 (x86_64-pc-linux-gnu) 
+* libcurl/8.23.0 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 OpenLDAP/2.6.10
+* Protocols: dict file ftp gopher http imap ipfs ipns ldap mqtt pop3 rtsp smtp telnet tftp ws
+* Features: alt-svc AsynchDNS brotli IPv6 Largefile libz threadsafe UnixSockets zstd
+* Disabled: httpsig, win32-ca-searchpath, win32-ca-search-safe, override-dns, ssl-sessions, cert-status
+* Host: <local>
+* System: Linux b501d76b9f81 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+* OS: linux
+* Perl: v5.40.1 (/usr/bin/perl)
+* Args: -a -n -c <upstream>/src/curl -vc <upstream>/src/curl 1 14 24 49
+* Seed: 239155
+* Servers: HTTP-IPv6 HTTP-unix FTP-IPv6 
+***************************************** 
+test 0001 [HTTP GET]
+--pd---e--- OK (1   out of 4  , remaining: 00:03, took 1.015s, duration: 00:01)
+test 0014 [HTTP HEAD with Connection: close]
+--pd---e--- OK (2   out of 4  , remaining: 00:01, took 0.017s, duration: 00:01)
+test 0024 [HTTP GET fail silently on HTTP error return]
+--p---oe--- OK (3   out of 4  , remaining: 00:00, took 0.027s, duration: 00:01)
+test 0049 [HTTP follow redirect with ../]
+--pd---e--- OK (4   out of 4  , remaining: 00:00, took 0.120s, duration: 00:01)
+TESTDONE: 4 tests were considered during 1 seconds.
+TESTDONE: 4 tests out of 4 reported OK: 100%

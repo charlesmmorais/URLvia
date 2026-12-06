@@ -1,0 +1,9 @@
+Using curl: <urlvia>
+Could not get curl's version at runtests.pl line 773.
+unable to get curl's version, further details are:
+issued command: 
+<urlvia> --version 1>log/curlverout.log 2>log/curlvererr.log 
+command exited with value 0 
+contents of log/curlverout.log: 
+ urlvia 0.1.0
+contents of log/curlvererr.log: 

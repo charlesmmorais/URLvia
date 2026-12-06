@@ -1,0 +1,12 @@
+{
+  "tool": "urlvia_execute",
+  "input": {
+    "plan_id": "pl_demo",
+    "idempotency_key": "exemplo-1"
+  },
+  "output": {
+    "schema_version": 1,
+    "run_id": "run_demo",
+    "state": "queued"
+  }
+}

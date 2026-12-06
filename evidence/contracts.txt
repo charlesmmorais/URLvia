@@ -1,0 +1,8 @@
+test_all_tools_have_valid_examples (__main__.ContractTests.test_all_tools_have_valid_examples) ... ok
+test_artifact_chunk (__main__.ContractTests.test_artifact_chunk) ... ok
+test_plan_rejects_bad_shapes (__main__.ContractTests.test_plan_rejects_bad_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.020s
+
+OK

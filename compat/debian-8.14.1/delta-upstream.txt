@@ -1,0 +1,6 @@
+Origem: curl-8.23.0.tar.xz 
+SHA-256: 8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5
+Nomes com campo Long: no upstream: 278
+Nomes na ajuda da CLI local: 269
+Somente na documentação upstream: follow, httpsig-algo, httpsig-headers, httpsig-key, httpsig-keyid, knownhosts, out-null, parallel-max-host, proxy-http3
+Somente na ajuda local: 

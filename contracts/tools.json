@@ -1,0 +1,548 @@
+{
+  "tools": [
+    {
+      "name": "urlvia_capabilities",
+      "description": "Consulta capacidades do perfil e seu estado de implementação.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filter": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "rust-native",
+              "reference"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "native": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "partial",
+                    "qualified"
+                  ]
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "native",
+                "available",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "protocols": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "profile",
+          "engine",
+          "options",
+          "protocols",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "urlvia_plan",
+      "description": "Valida uma transferência, resolve opções e descreve efeitos sem realizar E/S de transferência.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "option": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                    },
+                    "value": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "artifact",
+                                "secret"
+                              ]
+                            },
+                            "ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "ref"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "option"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "time_ms": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_response_bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_redirects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_attempts": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "time_ms",
+              "max_response_bytes",
+              "max_redirects",
+              "max_attempts"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "profile",
+          "items",
+          "limits"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "network_read",
+                "remote_write",
+                "local_read",
+                "local_write",
+                "unknown"
+              ]
+            }
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "display_targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "plan_id",
+          "expires_at",
+          "allowed",
+          "effects",
+          "issues",
+          "display_targets"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "urlvia_execute",
+      "description": "Executa um plano autorizado e identifica a execução.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "plan_id",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "cancelled",
+              "effect_unknown"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "run_id",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "urlvia_status",
+      "description": "Consulta uma execução e seus resultados por transferência.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "cancelled",
+              "effect_unknown"
+            ]
+          },
+          "transfers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "protocol": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "transport_ok": {
+                  "type": "boolean"
+                },
+                "http_status": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 100,
+                  "maximum": 599
+                },
+                "curl_code": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bytes_received": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "body_truncated": {
+                  "type": "boolean"
+                },
+                "artifact_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "retry_after_seconds": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "effect": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "confirmed",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "protocol",
+                "transport_ok",
+                "http_status",
+                "curl_code",
+                "bytes_received",
+                "attempts",
+                "body_truncated",
+                "artifact_ref",
+                "retry_after_seconds",
+                "effect"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "run_id",
+          "state",
+          "transfers",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "urlvia_cancel",
+      "description": "Solicita o cancelamento, preservando o estado observável.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "cancelled",
+              "effect_unknown"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "run_id",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "urlvia_read_artifact",
+      "description": "Lê uma faixa de um artefato vinculado ao chamador.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "artifact_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          }
+        },
+        "required": [
+          "artifact_ref",
+          "offset",
+          "max_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "encoding": {
+            "const": "base64"
+          },
+          "data": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "next_offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eof": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "schema_version",
+          "encoding",
+          "data",
+          "next_offset",
+          "eof"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

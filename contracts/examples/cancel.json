@@ -1,0 +1,11 @@
+{
+  "tool": "urlvia_cancel",
+  "input": {
+    "run_id": "run_demo2"
+  },
+  "output": {
+    "schema_version": 1,
+    "run_id": "run_demo2",
+    "state": "cancelled"
+  }
+}

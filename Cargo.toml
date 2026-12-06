@@ -1,0 +1,11 @@
+[package]
+name = "urlvia"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+description = "Cliente HTTP de linha de comando e estudo de compatibilidade com curl"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "http2"] }

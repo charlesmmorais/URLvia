@@ -1,0 +1,21 @@
+{
+  "tool": "urlvia_capabilities",
+  "input": {},
+  "output": {
+    "schema_version": 1,
+    "profile": "linux-http",
+    "engine": "rust-native",
+    "options": [
+      {
+        "name": "fail",
+        "native": "partial",
+        "available": true,
+        "reason": "subconjunto HTTP"
+      }
+    ],
+    "protocols": [
+      "http"
+    ],
+    "next_cursor": null
+  }
+}

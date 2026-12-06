@@ -1,0 +1,12 @@
+OK GET binário
+OK POST com dois campos
+OK PATCH e cabeçalho
+OK HEAD lógico
+OK 302 sem seguir
+OK 302 seguido
+OK 404 normal
+OK 404 silencioso
+OK 404 com diagnóstico
+OK gravação em arquivo
+OK HTTPS com CA explícita
+OK rejeição de CA desconhecida

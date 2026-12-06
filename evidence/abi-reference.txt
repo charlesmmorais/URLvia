@@ -1,0 +1,2 @@
+abi_probe: 200 7 (/usr/lib/x86_64-linux-gnu/libcurl.so.4.8.0)
+abi_multi: 2 7 7 (/usr/lib/x86_64-linux-gnu/libcurl.so.4.8.0)
